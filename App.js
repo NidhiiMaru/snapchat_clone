@@ -6,6 +6,7 @@ import Header from './components/Header';
   import Videos from './Screens/Videos';
   import Camera from './Screens/Camera';
     import profile from './Screens/profile';
+        import Settings from './Screens/Settings';
  import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
@@ -83,6 +84,7 @@ const Stack = createNativeStackNavigator();
         <Stack.Screen name="MainTabs" component={Tabs} />
         {/* Profile is a separate screen on top of tabs */}
         <Stack.Screen name="profile" component={profile} />
+        <Stack.Screen name="Settings" component={Settings} options={{headerShown: true, title: "Settings", headerBackTitleVisible: false}}/>
       </Stack.Navigator>
     </NavigationContainer>
   );

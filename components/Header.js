@@ -7,12 +7,10 @@ const Header = ({ title }) => {
     const navigation = useNavigation();
   return (
     <View style={styles.header}>
-        <View style={{flexDirection:'row',alignItems:'center'}}>
           <Pressable onPress={() => navigation.navigate('profile')}>
-      <Image source={require('../assets/avatar.png')} style={styles.avatar}/>
-      </Pressable>
+          <Image source={require('../assets/avatar.png')} style={styles.avatar}/>
+          </Pressable>
       <Icon name="magnify" size={34} color="#555" style={{ marginRight: 29 }} />
-     </View>
       <Text style={{marginLeft: 12, fontSize: 20, fontWeight: '800',marginRight:66}}> {title} </Text>
 <View style={{flexDirection:'row',alignItems:'center'}}>
       <Icon name="account-plus-outline" size={34} color="#555" style={{ marginRight: 15 }} />

@@ -4,7 +4,9 @@ import { FlatList } from 'react-native-gesture-handler';
 import { data } from './Data';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import { useNavigation } from '@react-navigation/native';
 const profile = () => {
+  const navigation = useNavigation();
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 100}}  style={{ flex: 1, backgroundColor: "white" }} showsVerticalScrollIndicator={false}>
     <View style={styles.avatar}>
@@ -13,6 +15,23 @@ const profile = () => {
           style={styles.background}
           resizeMode="cover" 
         >
+
+         <View style={styles.topBar}>
+             <View style={styles.iconBubble}><Icon name="arrow-left" size={30} color="#ECF1F3FF" /></View> 
+         
+             <View style={{ flex: 1 }} />
+
+              <View style={styles.iconBubble}><Icon name="bell-outline" size={30} color="#ECF1F3FF" /></View>
+              <View style={styles.iconBubble}><Icon name="hanger" size={30} color="#ECF1F3FF" /></View>
+              <View style={styles.iconBubble}><Icon name="image-outline" size={30} color="#ECF1F3FF"/></View>
+             <View style={styles.iconBubble}><Icon name="share-variant" size={30} color="#ECF1F3FF"/></View>
+
+             <Pressable onPress={() => navigation.navigate('Settings')}>
+             <View style={styles.iconBubble}><Icon name="cog-outline" size={30} color="#ECF1F3FF"/></View> </Pressable>
+         </View>
+
+
+
             <View style={{flexDirection:'row',  alignItems:'center' }}>
                 <Image source={require('../assets/qr.jpeg')} style={{width:75,height:75,marginBottom:10,marginLeft:10,borderWidth:4,borderColor:'black',borderRadius:8}}/>
             <View style={{marginLeft: 8, justifyContent: 'center'}}>
@@ -295,6 +314,25 @@ selfie:{
     shadowOffset: { width: 0, height:3},
    //justifyContent:'center',
    // alignItems:'center',
+},
+topBar: {
+  position: 'absolute',
+  top: 45,
+  left: 14,
+  right: 14,
+  flexDirection: 'row',
+  alignItems: 'center',
+  //zIndex: 10,
+},
+
+iconBubble: {
+  width: 40,
+  height: 40,
+  borderRadius: 20,
+  backgroundColor: 'rgba(0,0,0,0.45)', 
+  justifyContent: 'center',
+  alignItems: 'center',
+  marginHorizontal: 6,
 },
 
 });

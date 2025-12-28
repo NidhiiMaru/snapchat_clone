@@ -54,7 +54,7 @@ const [selectedSnap, setSelectedSnap] = useState(null);
 <>
 <ScrollView style={{ flex: 1 }} >
    <Text style={{marginHorizontal:20,fontSize:16,fontWeight:'bold',marginTop:10}}>Friends</Text>
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+    <View>
         <FlatList
                     horizontal
                     data={data}
@@ -123,7 +123,7 @@ const styles = StyleSheet.create({
   storyItem: {
     alignItems: 'center', 
     marginRight:16,
-     position: 'relative',
+     //position: 'relative',
   },
   name: {
     marginTop: 6,
